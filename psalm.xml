@@ -1,23 +1,44 @@
 <?xml version="1.0"?>
+<!--
+    Psalm requires a newer PHP than Eris does, so it is installed from tools/psalm:
+    run it with `composer psalm` on PHP 8.2 or later.
+-->
 <psalm
     errorLevel="4"
     resolveFromConfigFile="true"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns="https://getpsalm.org/schema/config"
-    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
     cacheDirectory=".psalm-cache/"
     errorBaseline="psalm-baseline.xml"
     findUnusedCode="false"
     findUnusedBaselineEntry="true"
+    ensureOverrideAttribute="false"
+    strictBinaryOperands="false"
+    runTaintAnalysis="false"
 >
+    <!--
+        ensureOverrideAttribute: #[Override] needs PHP 8.3, Eris supports 8.1.
+        strictBinaryOperands: mixing int and float is intended in the generators.
+        runTaintAnalysis: a testing library does not handle untrusted input.
+    -->
     <projectFiles>
         <directory name="src" />
         <directory name="test" />
         <directory name="examples" />
         <ignoreFiles>
             <directory name="vendor" />
+            <directory name="tools" />
             <!-- PHPStan type inference tests, see test/Types/generators.php -->
             <directory name="test/Types" />
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <!-- PHPUnit methods are meant for the command line, like Eris itself -->
+        <CliOnlyCall errorLevel="suppress" />
+        <!-- The generator functions are loaded by TestTrait::erisSetupBeforeClass() -->
+        <UndefinedFunction>
+            <errorLevel type="suppress">
+                <file name="examples/ShrinkingTimeLimitTest.php" />
+            </errorLevel>
+        </UndefinedFunction>
+    </issueHandlers>
 </psalm>

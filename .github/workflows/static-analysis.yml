@@ -18,7 +18,10 @@ jobs:
           - description: PHPStan
             script: vendor/bin/phpstan
           - description: Psalm
-            script: vendor/bin/psalm.phar
+            script: tools/psalm/vendor/bin/psalm.phar
+            # Psalm 7 requires PHP 8.2+, so it has its own composer.json
+            php: 8.5
+            tools-directory: tools/psalm
     name: ${{ matrix.description }}
     runs-on: ubuntu-26.04
     steps:
@@ -27,7 +30,12 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.1
+          php-version: ${{ matrix.php || '8.1' }}
       - name: Install dependencies
         uses: "ramsey/composer-install@v3"
+      - name: Install tool dependencies
+        if: matrix.tools-directory
+        uses: "ramsey/composer-install@v3"
+        with:
+          working-directory: ${{ matrix.tools-directory }}
       - run: ${{ matrix.script }}

@@ -54,7 +54,7 @@ vendor/bin/phpunit test
 vendor/bin/phpstan --memory-limit=512M
 ```
 
-Known limitations (the tools lag behind new PHP versions): `vendor/bin/psalm.phar`, and therefore `composer static`, does not run on PHP 8.5 or later; run it on PHP 8.3. On PHP 8.6, `php-cs-fixer` refuses to run unless `Config::setUnsupportedPhpVersionAllowed(true)` is set; run `composer cs` on PHP 8.5 instead. If the base image lacks an extension PHPUnit needs, fix it in `.docker/Dockerfile` (e.g. `mbstring` on `php:8.6-cli-alpine`).
+Known limitations (the tools lag behind new PHP versions): on PHP 8.6, `php-cs-fixer` refuses to run unless `Config::setUnsupportedPhpVersionAllowed(true)` is set; run `composer cs` on PHP 8.5 instead. If the base image lacks an extension PHPUnit needs, fix it in `.docker/Dockerfile` (e.g. `mbstring` on `php:8.6-cli-alpine`).
 
 ## Running Tests
 
@@ -90,7 +90,9 @@ vendor/bin/phpunit test/SampleTest.php
 composer static
 ```
 
-This runs both PHPStan and Psalm.
+This runs both PHPStan and Psalm, and requires PHP 8.2 or later.
+
+Psalm requires a newer PHP than Eris does, so it is not in the `require-dev` of the project: it has its own `tools/psalm/composer.json`. Run it alone with `composer psalm`, which also installs it, and regenerate its baseline with `composer psalm-baseline`. Do not add it to the root `composer.json`, or `composer install` would fail on PHP 8.1.
 
 ## Code Style
 
