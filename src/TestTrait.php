@@ -46,6 +46,9 @@ trait TestTrait
     }
 
     /**
+     * name() is internal to PHPUnit, which offers no public alternative.
+     *
+     * @psalm-suppress InternalMethod
      * @return array
      */
     public function getTestCaseAttributes()
@@ -138,6 +141,10 @@ trait TestTrait
     /**
      * Maybe: we could add --filter options to the command here,
      * since now the original command is printed.
+     *
+     * toString() is internal to PHPUnit, which offers no public alternative.
+     *
+     * @psalm-suppress InternalMethod
      */
     protected function onNotSuccessfulTest(Throwable $t): never
     {

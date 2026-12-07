@@ -64,7 +64,9 @@ class SuchThatGeneratorTest extends \PHPUnit\Framework\TestCase
         );
         $element = $generator->__invoke($this->size, $this->rand);
         for ($i = 0; $i < 100; $i++) {
-            $element = $generator->shrink($element)->last();
+            $options = $generator->shrink($element);
+            $this->assertInstanceOf(GeneratedValueOptions::class, $options);
+            $element = $options->last();
             $this->assertSame(
                 $element->unbox() % 2,
                 0,

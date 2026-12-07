@@ -84,6 +84,7 @@ class SequenceGeneratorTest extends \PHPUnit\Framework\TestCase
             if ($numberOfShrinks++ > 100) {
                 $this->fail('Too many shrinks');
             }
+            $this->assertInstanceOf(GeneratedValueOptions::class, $options);
             $options = $generator->shrink($options->first());
         }
         $this->assertEquals(0, $options->count());

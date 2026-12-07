@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.30.0@a674b6340e8dc91bd0a9d0a29d09c82345c7ea98">
-  <file src="examples/NamesTest.php">
-    <ForbiddenCode>
-      <code><![CDATA[var_dump($name)]]></code>
-      <code><![CDATA[var_dump($sample->collected())]]></code>
-    </ForbiddenCode>
-  </file>
-  <file src="examples/ShrinkingTest.php">
-    <ForbiddenCode>
-      <code><![CDATA[var_dump($string)]]></code>
-    </ForbiddenCode>
-  </file>
-  <file src="examples/SubsetTest.php">
-    <ForbiddenCode>
-      <code><![CDATA[var_dump($set)]]></code>
-    </ForbiddenCode>
-  </file>
   <file src="src/Generator/DateGenerator.php">
     <InvalidArgument>
       <code><![CDATA[$halvedOffset]]></code>
@@ -73,51 +57,5 @@
     <ParamNameMismatch>
       <code><![CDATA[$vector]]></code>
     </ParamNameMismatch>
-  </file>
-  <file src="src/TestTrait.php">
-    <InternalMethod>
-      <code><![CDATA[name]]></code>
-      <code><![CDATA[toString]]></code>
-    </InternalMethod>
-  </file>
-  <file src="test/Generator/FrequencyGeneratorTest.php">
-    <InvalidArgument>
-      <code><![CDATA[[
-            [10, 42],
-            [false, 21],
-        ]]]></code>
-    </InvalidArgument>
-  </file>
-  <file src="test/Generator/SequenceGeneratorTest.php">
-    <UndefinedInterfaceMethod>
-      <code><![CDATA[first]]></code>
-    </UndefinedInterfaceMethod>
-  </file>
-  <file src="test/Generator/SubsetGeneratorTest.php">
-    <InvalidArgument>
-      <code><![CDATA[$subsetSizes]]></code>
-    </InvalidArgument>
-  </file>
-  <file src="test/Generator/SuchThatGeneratorTest.php">
-    <UndefinedInterfaceMethod>
-      <code><![CDATA[last]]></code>
-    </UndefinedInterfaceMethod>
-  </file>
-  <file src="test/Listener/LogTest.php">
-    <InternalClass>
-      <code><![CDATA[new AssertionFailedError("Failed asserting that...")]]></code>
-      <code><![CDATA[new AssertionFailedError("Failed asserting that...")]]></code>
-    </InternalClass>
-    <InternalMethod>
-      <code><![CDATA[new AssertionFailedError("Failed asserting that...")]]></code>
-      <code><![CDATA[new AssertionFailedError("Failed asserting that...")]]></code>
-    </InternalMethod>
-    <NullArgument>
-      <code><![CDATA[null]]></code>
-      <code><![CDATA[null]]></code>
-    </NullArgument>
-    <TooManyArguments>
-      <code><![CDATA[shrinking]]></code>
-    </TooManyArguments>
   </file>
 </files>
