@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The project follows [semantic versioning](http://semver.org/). `BC` stands for a change that impacts `Backward Compatibility`.
 
 ## [Unreleased]
+### Added
+* Support for PHP 8.6 (#230).
+### Fixed
+* Replace `is_integer()` with `is_int()` to avoid the PHP 8.6 deprecation (#230).
 
 ## [1.3.0] - 2026-10-16
 ### Added

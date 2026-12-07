@@ -31,6 +31,7 @@ make run-php-8.2   # PHP 8.2
 make run-php-8.3   # PHP 8.3
 make run-php-8.4   # PHP 8.4
 make run-php-8.5   # PHP 8.5
+make run-php-8.6   # PHP 8.6
 ```
 
 The project root is mounted at `/usr/src/eris` inside the container. All subsequent commands should be run from that path.
@@ -40,6 +41,20 @@ The project root is mounted at `/usr/src/eris` inside the container. All subsequ
 ```bash
 composer install
 ```
+
+## Testing on a new PHP version
+
+`composer.lock` is git-ignored and can get stale, so start from a clean install inside the container for that version:
+
+```bash
+rm -rf vendor composer.lock
+make run-php-8.6        # then, inside the container:
+composer install
+vendor/bin/phpunit test
+vendor/bin/phpstan --memory-limit=512M
+```
+
+Known limitations (the tools lag behind new PHP versions): `vendor/bin/psalm.phar`, and therefore `composer static`, does not run on PHP 8.5 or later; run it on PHP 8.3. On PHP 8.6, `php-cs-fixer` refuses to run unless `Config::setUnsupportedPhpVersionAllowed(true)` is set; run `composer cs` on PHP 8.5 instead. If the base image lacks an extension PHPUnit needs, fix it in `.docker/Dockerfile` (e.g. `mbstring` on `php:8.6-cli-alpine`).
 
 ## Running Tests
 

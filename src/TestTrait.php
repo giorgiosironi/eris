@@ -183,7 +183,7 @@ trait TestTrait
             $terminationCondition = new TimeBasedTerminationCondition('time', $interval);
             $this->listeners[] = $terminationCondition;
             $this->terminationConditions[] = $terminationCondition;
-        } elseif (is_integer($limit)) {
+        } elseif (is_int($limit)) {
             $this->iterations = $limit;
         } else {
             throw new \InvalidArgumentException("The limit " . var_export($limit, true) . " is not valid. Please pass an integer or DateInterval.");
