@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 The project follows [semantic versioning](http://semver.org/). `BC` stands for a change that impacts `Backward Compatibility`.
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-07
 ### Added
 * Support for PHP 8.6 (#230).
 ### Changed
@@ -195,7 +197,8 @@ The project follows [semantic versioning](http://semver.org/). `BC` stands for a
 * Basic best-effort shrinking.
 * `sample()` and `sampleShrink()` for Generators.
 
-[Unreleased]: https://github.com/giorgiosironi/eris/compare/1.3.0...HEAD
+[Unreleased]: https://github.com/giorgiosironi/eris/compare/1.4.0...HEAD
+[1.4.0]: https://github.com/giorgiosironi/eris/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/giorgiosironi/eris/compare/1.2.1...1.3.0
 [1.2.1]: https://github.com/giorgiosironi/eris/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/giorgiosironi/eris/compare/1.1.0...1.2.0
