@@ -39,9 +39,11 @@ jobs:
         include:
           - { phpunit: 10, php: 8.1 }
           - { phpunit: 10, php: 8.5 }
+          - { phpunit: 10, php: 8.6 }
           - { phpunit: 11, php: 8.3 }
           - { phpunit: 12, php: 8.4 }
           - { phpunit: 13, php: 8.5 }
+          - { phpunit: 13, php: 8.6 }
     steps:
       - name: Checkout
         uses: actions/checkout@v5
