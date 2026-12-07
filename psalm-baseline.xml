@@ -99,14 +99,6 @@
     </InvalidArgument>
   </file>
   <file src="test/Generator/SuchThatGeneratorTest.php">
-    <InvalidArgument>
-      <code><![CDATA[new SuchThatGenerator(
-            $this->callback(function ($n) {
-                return $n % 2 == 0;
-            }),
-            ConstantGenerator::box(10)
-        )]]></code>
-    </InvalidArgument>
     <UndefinedInterfaceMethod>
       <code><![CDATA[last]]></code>
     </UndefinedInterfaceMethod>

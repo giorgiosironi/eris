@@ -7,6 +7,8 @@ The project follows [semantic versioning](http://semver.org/). `BC` stands for a
 ## [Unreleased]
 ### Added
 * Support for PHP 8.6 (#230).
+### Changed
+* Psalm infers the type of the values of the `Generator\tuple()` function instead of `mixed`. The generic types are tested with PHPStan 2 and Psalm 7: Psalm 5 and 6 also include the Generator classes in the type when `tuple()` receives the generators as separate arguments, pass them as an array to avoid it.
 ### Fixed
 * Replace `is_integer()` with `is_int()` to avoid the PHP 8.6 deprecation (#230).
 

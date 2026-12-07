@@ -35,6 +35,11 @@ class SuchThatGeneratorTest extends \PHPUnit\Framework\TestCase
         );
     }
 
+    /**
+     * Psalm reports the Constraint only with some PHPUnit versions.
+     *
+     * @psalm-suppress InvalidArgument
+     */
     public function testAcceptsPHPUnitConstraints(): void
     {
         $generator = new SuchThatGenerator(

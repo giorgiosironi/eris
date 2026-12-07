@@ -94,6 +94,8 @@ This runs both PHPStan and Psalm, and requires PHP 8.2 or later.
 
 Psalm requires a newer PHP than Eris does, so it is not in the `require-dev` of the project: it has its own `tools/psalm/composer.json`. Run it alone with `composer psalm`, which also installs it, and regenerate its baseline with `composer psalm-baseline`. Do not add it to the root `composer.json`, or `composer install` would fail on PHP 8.1.
 
+The types that the generators declare are tested for both analysers: `test/Types/generators.php` for PHPStan and `test/Types/psalm.php` for Psalm. Keep the two files in step when adding a generator or changing its annotations.
+
 ## Code Style
 
 ```bash

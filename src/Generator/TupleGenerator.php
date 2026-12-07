@@ -17,7 +17,6 @@ use Eris\Random\RandomRange;
  * @phpstan-param array<Generator<T>|T>|Generator<T>|T $generatorOrGenerators
  * @phpstan-param Generator<T>|T ...$moreGenerators
  * @return TupleGenerator<mixed>
- * @psalm-return TupleGenerator<mixed>
  * @phpstan-return TupleGenerator<T>
  */
 function tuple($generatorOrGenerators = [], ...$moreGenerators)
