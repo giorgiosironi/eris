@@ -54,7 +54,7 @@ vendor/bin/phpunit test
 vendor/bin/phpstan --memory-limit=512M
 ```
 
-Known limitations on PHP 8.6 (the tools lag behind new PHP versions): `vendor/bin/psalm.phar` and `composer static` refuse to run, and `php-cs-fixer` refuses unless `Config::setUnsupportedPhpVersionAllowed(true)` is set. Run `composer cs` and Psalm on the latest version they support (e.g. PHP 8.5) instead. If the base image lacks an extension PHPUnit needs, fix it in `.docker/Dockerfile` (e.g. `mbstring` on `php:8.6-cli-alpine`).
+Known limitations (the tools lag behind new PHP versions): `vendor/bin/psalm.phar`, and therefore `composer static`, does not run on PHP 8.5 or later; run it on PHP 8.3. On PHP 8.6, `php-cs-fixer` refuses to run unless `Config::setUnsupportedPhpVersionAllowed(true)` is set; run `composer cs` on PHP 8.5 instead. If the base image lacks an extension PHPUnit needs, fix it in `.docker/Dockerfile` (e.g. `mbstring` on `php:8.6-cli-alpine`).
 
 ## Running Tests
 
