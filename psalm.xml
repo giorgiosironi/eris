@@ -27,8 +27,8 @@
         <ignoreFiles>
             <directory name="vendor" />
             <directory name="tools" />
-            <!-- PHPStan type inference tests, see test/Types/generators.php -->
-            <directory name="test/Types" />
+            <!-- PHPStan type inference tests, Psalm has its own in test/Types/psalm.php -->
+            <file name="test/Types/generators.php" />
         </ignoreFiles>
     </projectFiles>
     <issueHandlers>
