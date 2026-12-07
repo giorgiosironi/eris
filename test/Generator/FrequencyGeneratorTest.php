@@ -68,6 +68,11 @@ class FrequencyGeneratorTest extends \PHPUnit\Framework\TestCase
         new FrequencyGenerator([]);
     }
 
+    /**
+     * The invalid frequency is the point of the test.
+     *
+     * @psalm-suppress InvalidArgument
+     */
     public function testFrequenciesMustBeNaturals(): void
     {
         $this->expectException(\InvalidArgumentException::class);

@@ -32,6 +32,23 @@
         </ignoreFiles>
     </projectFiles>
     <issueHandlers>
+        <!-- The examples print the generated values to show them -->
+        <ForbiddenCode>
+            <errorLevel type="suppress">
+                <directory name="examples" />
+            </errorLevel>
+        </ForbiddenCode>
+        <!-- Tests build PHPUnit exceptions, which are internal to PHPUnit -->
+        <InternalClass>
+            <errorLevel type="suppress">
+                <directory name="test" />
+            </errorLevel>
+        </InternalClass>
+        <InternalMethod>
+            <errorLevel type="suppress">
+                <directory name="test" />
+            </errorLevel>
+        </InternalMethod>
         <!-- PHPUnit methods are meant for the command line, like Eris itself -->
         <CliOnlyCall errorLevel="suppress" />
         <!-- The generator functions are loaded by TestTrait::erisSetupBeforeClass() -->

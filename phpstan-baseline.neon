@@ -505,24 +505,6 @@ parameters:
 			path: src/Quantifier/ForAll.php
 
 		-
-			message: '#^Call to an undefined method Eris\\Generator\\GeneratedValue\<list\<int\>\>\:\:first\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: test/Generator/SequenceGeneratorTest.php
-
-		-
-			message: '#^Call to an undefined method Eris\\Generator\\GeneratedValue\<int\>\:\:last\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: test/Generator/SuchThatGeneratorTest.php
-
-		-
-			message: '#^Method Eris\\Listener\\Log\:\:shrinking\(\) invoked with 2 parameters, 1 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: test/Listener/LogTest.php
-
-		-
 			message: '#^Result of method Eris\\Listener\\MinimumEvaluations\:\:endPropertyVerification\(\) \(void\) is used\.$#'
 			identifier: method.void
 			count: 2
