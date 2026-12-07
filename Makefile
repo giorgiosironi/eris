@@ -17,3 +17,7 @@ run-php-8.4:
 .PHONY: run-php-8.5
 run-php-8.5:
 	docker compose run --remove-orphans php-8.5 sh
+
+.PHONY: run-php-8.6
+run-php-8.6:
+	docker compose run --remove-orphans php-8.6 sh

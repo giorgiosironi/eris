@@ -16,6 +16,7 @@ jobs:
           - { php: 8.1, dependencies: "lowest" }
           - { php: 8.1, dependencies: "highest" }
           - { php: 8.5, dependencies: "highest" }
+          - { php: 8.6, dependencies: "highest" }
     steps:
       - name: Checkout
         uses: actions/checkout@v5
