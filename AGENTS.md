@@ -42,6 +42,20 @@ The project root is mounted at `/usr/src/eris` inside the container. All subsequ
 composer install
 ```
 
+## Testing on a new PHP version
+
+`composer.lock` is git-ignored and can get stale, so start from a clean install inside the container for that version:
+
+```bash
+rm -rf vendor composer.lock
+make run-php-8.6        # then, inside the container:
+composer install
+vendor/bin/phpunit test
+vendor/bin/phpstan --memory-limit=512M
+```
+
+Known limitations on PHP 8.6 (the tools lag behind new PHP versions): `vendor/bin/psalm.phar` and `composer static` refuse to run, and `php-cs-fixer` refuses unless `Config::setUnsupportedPhpVersionAllowed(true)` is set. Run `composer cs` and Psalm on the latest version they support (e.g. PHP 8.5) instead. If the base image lacks an extension PHPUnit needs, fix it in `.docker/Dockerfile` (e.g. `mbstring` on `php:8.6-cli-alpine`).
+
 ## Running Tests
 
 Run the full test suite:
