@@ -23,3 +23,4 @@
 /readthedocs.yml              export-ignore
 /rector.php                   export-ignore
 /test                         export-ignore
+/tools                        export-ignore

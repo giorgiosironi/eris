@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="5.22.2@d768d914152dbbf3486c36398802f74e80cfde48">
-  <file src="examples/AssociativeArrayTest.php">
-    <UndefinedInterfaceMethod>
-      <code><![CDATA[$array]]></code>
-      <code><![CDATA[$array]]></code>
-    </UndefinedInterfaceMethod>
-  </file>
+<files psalm-version="7.30.0@a674b6340e8dc91bd0a9d0a29d09c82345c7ea98">
   <file src="examples/NamesTest.php">
     <ForbiddenCode>
       <code><![CDATA[var_dump($name)]]></code>
@@ -21,11 +15,6 @@
     <ForbiddenCode>
       <code><![CDATA[var_dump($set)]]></code>
     </ForbiddenCode>
-  </file>
-  <file src="src/Generator/AssociativeArrayGenerator.php">
-    <InvalidArrayOffset>
-      <code><![CDATA[$associativeArray[$key]]]></code>
-    </InvalidArrayOffset>
   </file>
   <file src="src/Generator/DateGenerator.php">
     <InvalidArgument>
@@ -53,17 +42,11 @@
     </ParamNameMismatch>
   </file>
   <file src="src/Generator/SequenceGenerator.php">
-    <InvalidMethodCall>
-      <code><![CDATA[unbox]]></code>
-    </InvalidMethodCall>
     <ParamNameMismatch>
       <code><![CDATA[$sequence]]></code>
     </ParamNameMismatch>
   </file>
   <file src="src/Generator/SetGenerator.php">
-    <InvalidMethodCall>
-      <code><![CDATA[unbox]]></code>
-    </InvalidMethodCall>
     <ParamNameMismatch>
       <code><![CDATA[$set]]></code>
     </ParamNameMismatch>
@@ -91,22 +74,11 @@
       <code><![CDATA[$vector]]></code>
     </ParamNameMismatch>
   </file>
-  <file src="src/Shrinker/Multiple.php">
-    <UndefinedVariable>
-      <code><![CDATA[$elementsAfterShrink]]></code>
-    </UndefinedVariable>
-  </file>
   <file src="src/TestTrait.php">
     <InternalMethod>
       <code><![CDATA[name]]></code>
       <code><![CDATA[toString]]></code>
     </InternalMethod>
-  </file>
-  <file src="test/Generator/AssociativeArrayGeneratorTest.php">
-    <UndefinedInterfaceMethod>
-      <code><![CDATA[$array]]></code>
-      <code><![CDATA[$array]]></code>
-    </UndefinedInterfaceMethod>
   </file>
   <file src="test/Generator/FrequencyGeneratorTest.php">
     <InvalidArgument>
@@ -127,6 +99,14 @@
     </InvalidArgument>
   </file>
   <file src="test/Generator/SuchThatGeneratorTest.php">
+    <InvalidArgument>
+      <code><![CDATA[new SuchThatGenerator(
+            $this->callback(function ($n) {
+                return $n % 2 == 0;
+            }),
+            ConstantGenerator::box(10)
+        )]]></code>
+    </InvalidArgument>
     <UndefinedInterfaceMethod>
       <code><![CDATA[last]]></code>
     </UndefinedInterfaceMethod>

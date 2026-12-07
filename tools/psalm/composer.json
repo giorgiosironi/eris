@@ -1,0 +1,7 @@
+{
+    "description": "Psalm, installed apart from the project dependencies because it requires a newer PHP than Eris does",
+    "require": {
+        "php": "^8.2",
+        "psalm/phar": "^7.30"
+    }
+}
