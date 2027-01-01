@@ -13,4 +13,4 @@ Usage
 
 This script instantiates a ``Eris\Facade``, which offers the same interface as ``Eris\TestTrait``. ``forAll()`` is the main entry point and should be called over this object rather than ``$this``.
 
-The Facade is automatically initialized, and is used here to dump 100 random integers. At this time, reproducibility can be obtained by explicitly setting the `ERIS_SEED` environment variable.
+The Facade is automatically initialized, and is used here to dump 100 random integers. To reproduce a failure, record ``$eris->getSeed()`` and set the ``ERIS_SEED`` environment variable to that value before constructing the next Facade.
