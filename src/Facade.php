@@ -19,6 +19,14 @@ class Facade
     }
 
     /**
+     * Set ERIS_SEED to this value before constructing a new Facade to replay a run.
+     */
+    public function getSeed(): int
+    {
+        return $this->seed;
+    }
+
+    /**
      * sadly this facade has no option to retrieve annotations of testcases
      * @return array
      */

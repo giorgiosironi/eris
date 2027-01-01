@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 The project follows [semantic versioning](http://semver.org/). `BC` stands for a change that impacts `Backward Compatibility`.
 
 ## [Unreleased]
+### Added
+* Expose the random seed via `Facade::getSeed()` for reproducing failures outside PHPUnit (#111).
 
 ## [1.4.0] - 2026-12-07
 ### Added
